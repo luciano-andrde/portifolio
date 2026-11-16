@@ -1,14 +1,14 @@
-import './portfolio-placeholder.css'
+import GameBoyHero from './heroes/GameBoyHero'
+import PSPHero from './heroes/PSPHero'
+import EDSHero from './heroes/EDSHero'
 
 export default function PortfolioPlaceholder() {
-  let dark = false
-  try { dark = localStorage.getItem('portfolio-theme') === 'dark' } catch { /* Usa o tema claro. */ }
-
-  const playStation = ['#psp', '#ps2'].includes(window.location.hash)
-  const threeDS = window.location.hash === '#3ds'
-
-  return <main className="portfolio-placeholder" data-theme={dark ? 'dark' : 'light'} data-experience={playStation ? 'psp' : threeDS ? '3ds' : 'gameboy'}>
-    <a className="placeholder-home" href="/">← VOLTAR AO INÍCIO</a>
-    <h1>Luciano<br />Andrade<br />Filho</h1>
-  </main>
+  const { pathname, hash } = window.location
+  const path = pathname.replace(/\/+$/, '').toLowerCase()
+  if (path === '/psp') return <PSPHero />
+  if (path === '/eds' || path === '/3ds') return <EDSHero />
+  if (path === '/gameboy') return <GameBoyHero />
+  if (['#psp', '#ps2'].includes(hash)) return <PSPHero />
+  if (hash === '#3ds' || hash === '#eds') return <EDSHero />
+  return <GameBoyHero />
 }

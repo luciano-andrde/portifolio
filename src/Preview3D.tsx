@@ -667,11 +667,11 @@ export default function Preview3D() {
     return () => window.removeEventListener('keydown', onKey)
   }, [carouselVisible])
   function finishEntry() {
-    history.replaceState(null, '', cartridgeChoice === 1 ? '/#psp' : cartridgeChoice === 2 ? '/#3ds' : '/#projetos')
+    history.replaceState(null, '', cartridgeChoice === 1 ? '/psp' : cartridgeChoice === 2 ? '/eds' : '/gameboy')
     setEntered(true)
     window.scrollTo(0, 0)
   }
-  function openPortfolio(section = 'projetos') {
+  function openPortfolio() {
     if (ready) {
       if (reducedMotion) finishEntry()
       else if (exitProgress.current === 0) {
@@ -682,15 +682,15 @@ export default function Preview3D() {
       return
     }
     try { sessionStorage.setItem('portfolio-intro', 'seen') } catch { /* O conteúdo continua disponível. */ }
-    const destination = cartridgeChoice === 1 ? 'psp' : cartridgeChoice === 2 ? '3ds' : section
+    const destination = cartridgeChoice === 1 ? 'psp' : cartridgeChoice === 2 ? 'eds' : 'gameboy'
     if (window.location.pathname === '/') {
-      history.replaceState(null, '', `/#${destination}`)
+      history.replaceState(null, '', `/${destination}`)
       window.location.reload()
-    } else window.location.assign(`/#${destination}`)
+    } else window.location.assign(`/${destination}`)
   }
   function useControl(control: Control) {
     if (exitProgress.current > 0) return
-    if (control === 'a' || control === 'start') { openPortfolio(sections[selected].id); return }
+    if (control === 'a' || control === 'start') { openPortfolio(); return }
     if (control === 'b') { window.scrollTo(0, 0); return }
     if (control === 'select') {
       try { localStorage.setItem('portfolio-theme', localStorage.getItem('portfolio-theme') === 'dark' ? 'light' : 'dark') } catch { /* O menu continua acessível. */ }
@@ -766,7 +766,7 @@ export default function Preview3D() {
     {ready && cartridgeChoice === 0 && !debug && <div ref={screenElement} className="console-menu" aria-label="Menu do portfólio">
       <div className="menu-content"><div className="menu-title">LUCIANO ANDRADE FILHO</div>
         <div className="menu-options">
-          {sections.map((section, index) => <button id={`menu-${section.id}`} key={section.id} onFocus={() => { if (selected !== index) window.dispatchEvent(new Event('portfolio-move-sound')); setSelected(index) }} onClick={() => openPortfolio(section.id)}><span aria-hidden="true">▶</span> {section.label}</button>)}
+          {sections.map((section, index) => <button id={`menu-${section.id}`} key={section.id} onFocus={() => { if (selected !== index) window.dispatchEvent(new Event('portfolio-move-sound')); setSelected(index) }} onClick={() => openPortfolio()}><span aria-hidden="true">▶</span> {section.label}</button>)}
         </div>
       </div><div className="menu-prompt">START / ENTER</div><span className="menu-live" aria-live="polite">{sections[selected].label}</span>
     </div>}
@@ -775,7 +775,7 @@ export default function Preview3D() {
       <button onClick={() => useControl('a')}>ABRIR</button>
     </div>}
     {ready && cartridgeChoice === 0 && !debug && <nav className="preview-landscape-menu" aria-label="Seções do portfólio">
-      {sections.map((section, index) => <button key={section.id} aria-current={selected === index ? 'true' : undefined} onClick={() => openPortfolio(section.id)}>{section.label}</button>)}
+      {sections.map((section, index) => <button key={section.id} aria-current={selected === index ? 'true' : undefined} onClick={() => openPortfolio()}>{section.label}</button>)}
     </nav>}
     {experienceReady && carouselVisible && !debug && <div className={`preview-carousel${reducedMotion ? ' preview-carousel--reduced' : ''}`} role="group" aria-label="Escolher cartucho">
       <button aria-label="Cartucho anterior" onClick={() => setCartridgeChoice((current) => (current + 2) % 3)}>←</button>

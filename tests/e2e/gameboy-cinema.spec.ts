@@ -22,6 +22,7 @@ for (const width of [390, 1100]) {
     await expect(open).toBeVisible({ timeout: 30_000 })
     await open.click()
     await expect(page.locator('[data-experience="gameboy"]')).toBeVisible()
+    await expect(page).toHaveURL(/\/gameboy(?:$|[?#])/ )
     await expect(page.getByRole('heading', { name: /Luciano Andrade Filho/ })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     expect(errors).toEqual([])

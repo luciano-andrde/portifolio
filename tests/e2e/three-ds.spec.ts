@@ -21,6 +21,7 @@ for (const reduced of [false, true]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
     await open.click()
     await expect(page.locator('[data-experience="3ds"]')).toBeVisible()
+    await expect(page).toHaveURL(/\/eds(?:$|[?#])/ )
     await expect(page.getByRole('heading', { name: /Luciano Andrade Filho/i })).toBeVisible()
     await page.getByRole('link', { name: /voltar ao início/i }).click()
     await expect(page.getByRole('group', { name: 'Escolher cartucho' })).toBeVisible({ timeout: 60_000 })
@@ -37,6 +38,7 @@ test('abre o portfólio pelo controle de toque', async ({ browser }) => {
   await expect(open).toBeVisible({ timeout: 30_000 })
   await open.click()
   await expect(page.locator('[data-experience="3ds"]')).toBeVisible()
+    await expect(page).toHaveURL(/\/eds(?:$|[?#])/ )
   await page.close()
 })
 
@@ -50,6 +52,7 @@ test('oferece ação de toque no EDS em paisagem', async ({ browser }) => {
   await expect(open).toBeVisible({ timeout: 30_000 })
   await open.click()
   await expect(page.locator('[data-experience="3ds"]')).toBeVisible()
+    await expect(page).toHaveURL(/\/eds(?:$|[?#])/ )
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(844)
   await page.close()
 })
